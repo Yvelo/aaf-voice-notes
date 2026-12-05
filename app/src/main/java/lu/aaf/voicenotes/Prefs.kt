@@ -56,6 +56,11 @@ class Prefs(context: Context) {
         get() = sp.getString("docPrefix", "Notes vocales") ?: "Notes vocales"
         set(v) = sp.edit().putString("docPrefix", v.trim().ifEmpty { "Notes vocales" }).apply()
 
+    // Off by default. New key so a value saved under the old default (on) is not carried over.
+    var autoOpenDoc: Boolean
+        get() = sp.getBoolean("autoOpenDocOnStart", false)
+        set(v) = sp.edit().putBoolean("autoOpenDocOnStart", v).apply()
+
     var cleanupEnabled: Boolean
         get() = sp.getBoolean("cleanupEnabled", false)
         set(v) = sp.edit().putBoolean("cleanupEnabled", v).apply()

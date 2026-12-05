@@ -124,6 +124,7 @@ class MainActivity : AppCompatActivity() {
         sw(R.id.swSmartCut).isChecked = prefs.smartCut
         sw(R.id.swSilence).isChecked = prefs.skipSilence
         sw(R.id.swCleanup).isChecked = prefs.cleanupEnabled
+        sw(R.id.swAutoOpen).isChecked = prefs.autoOpenDoc
         sw(R.id.swKeepScreen).isChecked = prefs.keepScreenOn
     }
 
@@ -140,6 +141,7 @@ class MainActivity : AppCompatActivity() {
         prefs.smartCut = sw(R.id.swSmartCut).isChecked
         prefs.skipSilence = sw(R.id.swSilence).isChecked
         prefs.cleanupEnabled = sw(R.id.swCleanup).isChecked
+        prefs.autoOpenDoc = sw(R.id.swAutoOpen).isChecked
         prefs.keepScreenOn = sw(R.id.swKeepScreen).isChecked
         BubbleService.send(this, BubbleService.ACTION_KICK) // retry pending uploads with new settings
         refresh()

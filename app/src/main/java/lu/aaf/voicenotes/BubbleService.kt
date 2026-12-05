@@ -49,6 +49,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
     private var session: File? = null
     private var status: String? = null
     private var pending = 0
+    private var autoOpenFor: File? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -87,12 +88,12 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         return START_NOT_STICKY // must be (re)started from the app for microphone access
     }
 
-    // The app was swiped away / killed from the recent apps: the bubble goes with it.
-    // A recording in progress keeps running (controls stay in the notification);
-    // otherwise the service stops too.
+    // The app was swiped away from the recent apps: stop the recording, the bubble and the service.
+    // Switching to another app does not call this: the recording keeps running in the background.
     override fun onTaskRemoved(rootIntent: Intent?) {
+        stopRecording()
         hideBubble()
-        if (recorder?.isRunning != true) stopSelf()
+        stopSelf()
         super.onTaskRemoved(rootIntent)
     }
 
@@ -118,6 +119,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         val dir = pipeline.newSession(prefs)
         session = dir
         pipeline.activeSession = dir
+        autoOpenFor = if (prefs.autoOpenDoc) dir else null
         recorder = SegmentRecorder(
             outDir = dir,
             targetSeconds = prefs.segmentSeconds,
@@ -167,6 +169,10 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
 
     override fun onDocReady(sessionDir: File, url: String) {
         if (sessionDir == session) RecState.set { it.copy(docUrl = url) }
+        if (autoOpenFor == sessionDir) {
+            autoOpenFor = null
+            openUrl(url)
+        }
         updateNotification()
     }
 
