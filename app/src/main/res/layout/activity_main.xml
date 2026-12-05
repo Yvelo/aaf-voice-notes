@@ -161,6 +161,14 @@
                 android:text="Écran noir" />
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBubble"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Afficher la bulle" />
+
         <!-- Settings toggle on its own row so the two buttons above keep enough width -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSettings"
@@ -177,17 +185,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-
-        <TextView style="@style/Section" android:text="Bulle flottante (optionnelle)" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBubble"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Afficher la bulle" />
-
-        <TextView style="@style/Hint" android:text="Sinon, utilisez l'écran partagé : cette app en haut, le Google Doc en bas." />
 
         <!-- ===== Account ===== -->
         <TextView style="@style/Section" android:text="Compte Google" />
