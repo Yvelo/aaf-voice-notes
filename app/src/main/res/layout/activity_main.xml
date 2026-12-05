@@ -66,6 +66,32 @@
             </LinearLayout>
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/lang_box"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Langue parlée"
+                android:textColor="@color/aaf_dark_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spnLang"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/txtLast"
             android:layout_width="match_parent"
@@ -206,20 +232,7 @@
                 style="@style/Field"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:hint="Langue (fr, en, nl… vide = auto)">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtLang"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Field"
-                android:layout_width="0dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:hint="Segment (secondes)">
+                android:hint="Durée des segments (secondes)">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtSeconds"
                     android:layout_width="match_parent"

@@ -33,6 +33,15 @@ import okhttp3.Request
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        /** ISO-639-1 code (empty = automatic detection) and label. */
+        val LANGUAGES = listOf(
+            "fr" to "🇫🇷  Français", "en" to "🇬🇧  English", "nl" to "🇳🇱  Nederlands",
+            "de" to "🇩🇪  Deutsch", "es" to "🇪🇸  Español", "it" to "🇮🇹  Italiano",
+            "" to "🌐  Détection automatique",
+        )
+    }
+
     private lateinit var prefs: Prefs
     private var pendingEmail: String? = null
 
@@ -59,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         btn(R.id.btnSettings).setOnClickListener { setSettingsVisible(!settingsVisible()) }
         btn(R.id.btnBubble).setOnClickListener { toggleBubble() }
         setSettingsVisible(!prefs.isConfigured())
+        setupLanguage()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { RecState.flow.collect { render(it) } }
         }
@@ -101,7 +111,6 @@ class MainActivity : AppCompatActivity() {
     private fun loadFields() {
         edit(R.id.edtKey).setText(prefs.openRouterKey)
         edit(R.id.edtModel).setText(prefs.sttModel)
-        edit(R.id.edtLang).setText(prefs.language)
         edit(R.id.edtSeconds).setText(prefs.segmentSeconds.toString())
         edit(R.id.edtCleanupModel).setText(prefs.cleanupModel)
         edit(R.id.edtFolder).setText(prefs.folderName)
@@ -116,7 +125,6 @@ class MainActivity : AppCompatActivity() {
     private fun saveFields() {
         prefs.openRouterKey = edit(R.id.edtKey).text.toString()
         prefs.sttModel = edit(R.id.edtModel).text.toString()
-        prefs.language = edit(R.id.edtLang).text.toString()
         prefs.segmentSeconds = edit(R.id.edtSeconds).text.toString().toIntOrNull() ?: 30
         prefs.cleanupModel = edit(R.id.edtCleanupModel).text.toString()
         val folder = edit(R.id.edtFolder).text.toString()
@@ -153,6 +161,22 @@ class MainActivity : AppCompatActivity() {
         }
         if (st.lastLines.isNotEmpty()) findViewById<TextView>(R.id.txtLast).text = st.lastLines.joinToString("\n")
         btn(R.id.btnBubble).text = if (st.bubbleShown) "Masquer la bulle" else "Afficher la bulle"
+    }
+
+    /** Prominent language dropdown; a change applies from the next segment, even mid-recording. */
+    private fun setupLanguage() {
+        val spn = findViewById<android.widget.Spinner>(R.id.spnLang)
+        val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_spinner_item, LANGUAGES.map { it.second })
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spn.adapter = adapter
+        spn.setSelection(LANGUAGES.indexOfFirst { it.first == prefs.language }.coerceAtLeast(0))
+        spn.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: android.widget.AdapterView<*>?, v: android.view.View?, pos: Int, id: Long) {
+                (v as? TextView)?.apply { textSize = 18f; setTextColor(ContextCompat.getColor(context, R.color.aaf_dark_blue)) }
+                prefs.language = LANGUAGES[pos].first
+            }
+            override fun onNothingSelected(p: android.widget.AdapterView<*>?) {}
+        }
     }
 
     private fun toggleRecording() {

@@ -29,7 +29,7 @@ Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcri
 - **Compte Google** : choisi sur le téléphone, modifiable à tout moment (« Changer de compte »).
 - **Clé API OpenRouter** (personnelle ou clé AAF commune).
 - **Modèle de transcription** : `openai/whisper-large-v3` par défaut (tout modèle STT d'OpenRouter).
-- **Langue** : `fr` par défaut ; vide = détection automatique.
+- **Langue parlée** : liste déroulante bien visible sur l'écran principal (français par défaut, anglais, néerlandais, allemand, espagnol, italien ou détection automatique). Un changement s'applique dès le segment suivant, même en cours d'enregistrement.
 - **Durée des segments** (5–300 s) et **coupure sur une pause** (le segment se termine au premier silence après la durée cible, au plus +8 s, pour ne pas couper les mots).
 - **Ignorer les segments silencieux** (évite les « hallucinations » de Whisper du type « Sous-titres réalisés par… »).
 - **Relecture par Claude** (option) : ponctuation, noms propres, termes techniques, sans reformuler — modèle `anthropic/…` via OpenRouter.
