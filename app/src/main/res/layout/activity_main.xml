@@ -341,12 +341,6 @@
                 android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/swAutoOpen"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Ouvrir le Doc au démarrage de l'enregistrement" />
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
             android:layout_width="match_parent"

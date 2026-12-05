@@ -56,10 +56,6 @@ class Prefs(context: Context) {
         get() = sp.getString("docPrefix", "Notes vocales") ?: "Notes vocales"
         set(v) = sp.edit().putString("docPrefix", v.trim().ifEmpty { "Notes vocales" }).apply()
 
-    var autoOpenDoc: Boolean
-        get() = sp.getBoolean("autoOpenDoc", true)
-        set(v) = sp.edit().putBoolean("autoOpenDoc", v).apply()
-
     var cleanupEnabled: Boolean
         get() = sp.getBoolean("cleanupEnabled", false)
         set(v) = sp.edit().putBoolean("cleanupEnabled", v).apply()
