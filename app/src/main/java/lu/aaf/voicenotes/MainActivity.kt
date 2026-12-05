@@ -209,8 +209,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openDoc() {
-        val url = RecState.flow.value.docUrl ?: prefs.lastDocUrl.ifEmpty { null }
-            ?: run { toast("Aucun Google Doc pour l'instant"); return }
+        val st = RecState.flow.value
+        val url = st.docUrl ?: prefs.lastDocUrl.ifEmpty { null }
+            ?: prefs.folderIdCache.ifEmpty { null }?.let { "https://drive.google.com/drive/folders/$it" }
+        if (url == null) {
+            showError("Pas encore de Google Doc", when {
+                st.error != null -> "Le Doc n'a pas pu être créé :\n${st.error}\n\nVérifie le compte Google avec « Tester » dans les réglages."
+                st.recording -> "Le Doc est en cours de création, réessaie dans quelques secondes."
+                prefs.accountEmail.isEmpty() -> "Choisis d'abord ton compte Google dans les réglages, puis touche REC."
+                else -> "Le Google Doc est créé au démarrage d'un enregistrement : touche REC."
+            })
+            return
+        }
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT))
     }
