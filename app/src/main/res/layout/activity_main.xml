@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/aaf_dark_blue"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Bulle Record On / Off → segments audio → transcription → Google Doc de session."
+            android:textColor="#5F6B7A" />
+
+        <!-- ===== Bubble ===== -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBubble"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:text="Afficher la bulle"
+            android:textSize="16sp"
+            app:backgroundTint="@color/aaf_dark_blue" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#5F6B7A" />
+
+        <!-- ===== Account ===== -->
+        <TextView style="@style/Section" android:text="Compte Google" />
+
+        <TextView
+            android:id="@+id/txtAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAccount"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Choisir le compte" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTest"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Tester" />
+        </LinearLayout>
+
+        <TextView style="@style/Hint" android:text="Les Google Docs de chaque session sont créés dans le Drive de ce compte." />
+
+        <!-- ===== Permissions ===== -->
+        <TextView style="@style/Section" android:text="Autorisations" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPermMic"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPermOverlay"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPermBattery"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- ===== Transcription ===== -->
+        <TextView style="@style/Section" android:text="Transcription (OpenRouter)" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Field"
+            android:hint="Clé API OpenRouter"
+            app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="Modèle de transcription">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Field"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:hint="Langue (fr, en, nl… vide = auto)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtLang"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Field"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:hint="Segment (secondes)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtSeconds"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swSmartCut"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Couper sur une pause (évite de couper les mots)" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swSilence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ignorer les segments silencieux" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swCleanup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Relecture par Claude (ponctuation, noms propres)" />
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="Modèle Claude (OpenRouter)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtCleanupModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===== Google Doc ===== -->
+        <TextView style="@style/Section" android:text="Google Doc" />
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="Dossier Drive (racine de Mon Drive)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtFolder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="Titre du Doc (après la date)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtPrefix"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="ID du modèle Google Doc (vide = Doc vierge)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtTemplate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swAutoOpen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ouvrir le Doc au démarrage de l'enregistrement" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Enregistrer les réglages"
+            app:backgroundTint="@color/aaf_blue" />
+
+        <TextView
+            android:id="@+id/txtVersion"
+            style="@style/Hint"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>
