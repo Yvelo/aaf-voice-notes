@@ -271,6 +271,12 @@
         </LinearLayout>
 
         <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swKeepScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Garder l'écran allumé pendant l'enregistrement" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/swSmartCut"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

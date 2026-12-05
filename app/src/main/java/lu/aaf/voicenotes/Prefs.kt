@@ -68,6 +68,11 @@ class Prefs(context: Context) {
         get() = sp.getString("cleanupModel", DEFAULT_CLEANUP_MODEL) ?: DEFAULT_CLEANUP_MODEL
         set(v) = sp.edit().putString("cleanupModel", v.trim().ifEmpty { DEFAULT_CLEANUP_MODEL }).apply()
 
+    /** Keep the screen on while recording (app or bubble visible); recording itself never needs it. */
+    var keepScreenOn: Boolean
+        get() = sp.getBoolean("keepScreenOn", true)
+        set(v) = sp.edit().putBoolean("keepScreenOn", v).apply()
+
     var showBubble: Boolean
         get() = sp.getBoolean("showBubble", false)
         set(v) = sp.edit().putBoolean("showBubble", v).apply()

@@ -121,6 +121,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         pipeline.kick() // creates the Doc right away
         acquireWakeLock()
         bubble?.recording = true
+        bubble?.keepScreenOn = prefs.keepScreenOn // keeps the screen on over any app while recording
         RecState.set { it.copy(recording = true, startedAt = System.currentTimeMillis(), docUrl = null, lastLines = emptyList(), error = null) }
         updateNotification()
     }
@@ -132,7 +133,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         pipeline.activeSession = null
         pipeline.kick()
         releaseWakeLock()
-        bubble?.post { bubble?.recording = false; bubble?.level = 0f }
+        bubble?.post { bubble?.recording = false; bubble?.level = 0f; bubble?.keepScreenOn = false }
         RecState.set { it.copy(recording = false, level = 0f) }
         updateNotification()
     }
@@ -232,6 +233,10 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         wm.addView(v, lp)
         bubble = v; params = lp
         v.pending = pipeline.pendingCount()
+        // The bubble can be shown after recording started: reflect the current state.
+        val rec = recorder?.isRunning == true
+        v.recording = rec
+        v.keepScreenOn = rec && prefs.keepScreenOn
     }
 
     private fun hideBubble() {

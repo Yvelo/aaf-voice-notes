@@ -17,7 +17,9 @@ https://github.com/Yvelo/aaf-voice-notes/releases/latest/download/aaf-voice-note
 2. Toucher **REC** : une nouvelle session démarre et un nouveau Google Doc est créé ; il s'ouvre automatiquement dans l'autre moitié de l'écran (« Ouvrir le Doc » le rouvre à tout moment).
 3. Prendre ses notes dans le Doc pendant que la transcription s'ajoute en fin de document. **STOP** termine la session.
 
-Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcription et les dernières lignes transcrites. L'enregistrement continue écran éteint ou dans une autre app ; Record On/Off est aussi disponible dans la notification.
+Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcription et les dernières lignes transcrites. Record On/Off est aussi disponible dans la notification.
+
+**Veille** : pendant l'enregistrement, l'écran reste allumé tant que l'app (même en écran partagé) ou la bulle est visible (réglage « Garder l'écran allumé », activé par défaut). Si l'écran s'éteint quand même (bouton marche, autre app en plein écran), l'enregistrement **continue** : il tourne dans un service de premier plan avec un verrou de veille partiel. Pour que le système ne le coupe pas, autoriser « Ne pas restreindre en arrière-plan » (Réglages de l'app) — et sur Samsung, mettre l'app en « Non restreinte » dans Batterie.
 
 - Chaque segment est ajouté en fin de document sous la forme **`HH:mm:ss`** texte. Si vous écrivez dans le dernier paragraphe, la transcription suivante démarre un nouveau paragraphe (rien n'est fusionné avec votre texte).
 

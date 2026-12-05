@@ -124,6 +124,7 @@ class MainActivity : AppCompatActivity() {
         sw(R.id.swSilence).isChecked = prefs.skipSilence
         sw(R.id.swCleanup).isChecked = prefs.cleanupEnabled
         sw(R.id.swAutoOpen).isChecked = prefs.autoOpenDoc
+        sw(R.id.swKeepScreen).isChecked = prefs.keepScreenOn
     }
 
     private fun saveFields() {
@@ -140,6 +141,7 @@ class MainActivity : AppCompatActivity() {
         prefs.skipSilence = sw(R.id.swSilence).isChecked
         prefs.cleanupEnabled = sw(R.id.swCleanup).isChecked
         prefs.autoOpenDoc = sw(R.id.swAutoOpen).isChecked
+        prefs.keepScreenOn = sw(R.id.swKeepScreen).isChecked
         BubbleService.send(this, BubbleService.ACTION_KICK) // retry pending uploads with new settings
         refresh()
     }
@@ -147,6 +149,9 @@ class MainActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- actions
 
     private fun render(st: RecState.State) {
+        // While recording, keep the screen on as long as this app is visible (also in split screen).
+        if (st.recording && prefs.keepScreenOn) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val rec = btn(R.id.btnRecord)
         rec.text = if (st.recording) "STOP" else "REC"
         rec.backgroundTintList = android.content.res.ColorStateList.valueOf(
