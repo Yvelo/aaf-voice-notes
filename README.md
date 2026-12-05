@@ -1,5 +1,7 @@
 # AAF Voice Notes
 
+<p align="center"><img src="docs/screenshot.png" alt="Écran principal d'AAF Voice Notes" width="300"></p>
+
 Application Android : un bouton **Record On / Off** (dans l'app en écran partagé, dans la notification ou dans une bulle flottante optionnelle) enregistre le micro, découpe l'audio en segments (30 s par défaut, réglable), les fait transcrire via **OpenRouter** et ajoute le texte au fil de l'eau dans un **Google Doc** créé pour chaque session dans le Drive de l'utilisateur. On peut compléter le Doc en parallèle depuis le téléphone.
 
 **Télécharger la dernière version :**
