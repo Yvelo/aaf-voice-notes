@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
 
         btn(R.id.btnRecord).setOnClickListener { toggleRecording() }
         btn(R.id.btnOpenDoc).setOnClickListener { openDoc() }
+        btn(R.id.btnBlack).setOnClickListener { startActivity(Intent(this, BlackScreenActivity::class.java)) }
         btn(R.id.btnSettings).setOnClickListener { setSettingsVisible(!settingsVisible()) }
         btn(R.id.btnBubble).setOnClickListener { toggleBubble() }
         setSettingsVisible(!prefs.isConfigured())
