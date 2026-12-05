@@ -3,7 +3,7 @@
     <style name="Theme.VoiceNotes" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/aaf_dark_blue</item>
         <item name="colorSecondary">@color/aaf_blue</item>
-        <item name="android:statusBarColor">@color/aaf_dark_blue</item>
+        <item name="android:windowBackground">@android:color/white</item>
     </style>
 
     <style name="Section">
