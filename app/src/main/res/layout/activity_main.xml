@@ -9,39 +9,116 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
-        <TextView
+        <!-- ===== Recorder panel (fits the top half of a split screen) ===== -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecord"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="REC"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/aaf_dark_blue"
+                app:cornerRadius="48dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtRecState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Prêt"
+                    android:textColor="@color/aaf_dark_blue"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/barLevel"
+                    style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="6dp"
+                    android:max="100"
+                    android:progressTint="#D32F2F" />
+
+                <TextView
+                    android:id="@+id/txtStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#5F6B7A"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtLast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/aaf_light_blue"
+            android:maxLines="3"
+            android:ellipsize="start"
+            android:padding="8dp"
+            android:text="Les dernières lignes transcrites s'afficheront ici."
             android:textColor="@color/aaf_dark_blue"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textSize="13sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Bulle Record On / Off → segments audio → transcription → Google Doc de session."
-            android:textColor="#5F6B7A" />
-
-        <!-- ===== Bubble ===== -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBubble"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="16dp"
-            android:text="Afficher la bulle"
-            android:textSize="16sp"
-            app:backgroundTint="@color/aaf_dark_blue" />
-
-        <TextView
-            android:id="@+id/txtStatus"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:textColor="#5F6B7A" />
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenDoc"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ouvrir le Doc" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Réglages ▾" />
+        </LinearLayout>
+
+        <!-- ===== Settings (collapsible) ===== -->
+        <LinearLayout
+            android:id="@+id/settingsGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView style="@style/Section" android:text="Bulle flottante (optionnelle)" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBubble"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Afficher la bulle" />
+
+        <TextView style="@style/Hint" android:text="Sinon, utilisez l'écran partagé : cette app en haut, le Google Doc en bas." />
 
         <!-- ===== Account ===== -->
         <TextView style="@style/Section" android:text="Compte Google" />
@@ -218,6 +295,8 @@
             android:layout_marginTop="16dp"
             android:text="Enregistrer les réglages"
             app:backgroundTint="@color/aaf_blue" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtVersion"

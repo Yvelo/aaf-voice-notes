@@ -68,6 +68,10 @@ class Prefs(context: Context) {
         get() = sp.getString("cleanupModel", DEFAULT_CLEANUP_MODEL) ?: DEFAULT_CLEANUP_MODEL
         set(v) = sp.edit().putString("cleanupModel", v.trim().ifEmpty { DEFAULT_CLEANUP_MODEL }).apply()
 
+    var showBubble: Boolean
+        get() = sp.getBoolean("showBubble", false)
+        set(v) = sp.edit().putBoolean("showBubble", v).apply()
+
     var bubbleX: Int
         get() = sp.getInt("bubbleX", 0)
         set(v) = sp.edit().putInt("bubbleX", v).apply()

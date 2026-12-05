@@ -1,6 +1,6 @@
 # AAF Voice Notes
 
-Application Android : une **bulle flottante Record On / Off** au-dessus des autres apps enregistre le micro, découpe l'audio en segments (30 s par défaut, réglable), les fait transcrire via **OpenRouter** et ajoute le texte au fil de l'eau dans un **Google Doc** créé pour chaque session dans le Drive de l'utilisateur. On peut compléter le Doc en parallèle depuis le téléphone.
+Application Android : un bouton **Record On / Off** (dans l'app en écran partagé, dans la notification ou dans une bulle flottante optionnelle) enregistre le micro, découpe l'audio en segments (30 s par défaut, réglable), les fait transcrire via **OpenRouter** et ajoute le texte au fil de l'eau dans un **Google Doc** créé pour chaque session dans le Drive de l'utilisateur. On peut compléter le Doc en parallèle depuis le téléphone.
 
 **Télécharger la dernière version :**
 https://github.com/Yvelo/aaf-voice-notes/releases/latest/download/aaf-voice-notes.apk
@@ -9,16 +9,18 @@ https://github.com/Yvelo/aaf-voice-notes/releases/latest/download/aaf-voice-note
 
 ## Utilisation
 
-| Geste | Effet |
-|---|---|
-| Toucher la bulle | **Record On** (nouvelle session → nouveau Google Doc) / **Record Off** |
-| Appui long sur la bulle | Ouvre le Google Doc de la session dans l'app Google Docs |
-| Glisser la bulle | La déplace (la position est mémorisée) |
-| Notification | Record On/Off, Ouvrir le Doc, Fermer la bulle |
+**Mode recommandé : écran partagé.** AAF Voice Notes en haut, le Google Doc en bas.
 
-- Bulle **bleu foncé** = prête, **rouge** = enregistrement (l'anneau suit le niveau du micro).
-- Pastille **bleue** = nombre de segments en attente de transcription ; pastille **orange « ! »** = problème (réseau, clé, compte). Le détail s'affiche dans la notification.
+1. Ouvrir AAF Voice Notes, puis passer en écran partagé (bouton des apps récentes → icône de l'app → « Écran partagé ») et choisir Google Docs pour l'autre moitié.
+2. Toucher **REC** : une nouvelle session démarre et un nouveau Google Doc est créé ; il s'ouvre automatiquement dans l'autre moitié de l'écran (« Ouvrir le Doc » le rouvre à tout moment).
+3. Prendre ses notes dans le Doc pendant que la transcription s'ajoute en fin de document. **STOP** termine la session.
+
+Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcription et les dernières lignes transcrites. L'enregistrement continue écran éteint ou dans une autre app ; Record On/Off est aussi disponible dans la notification.
+
 - Chaque segment est ajouté en fin de document sous la forme **`HH:mm:ss`** texte. Si vous écrivez dans le dernier paragraphe, la transcription suivante démarre un nouveau paragraphe (rien n'est fusionné avec votre texte).
+
+**Bulle flottante (optionnelle)** : Réglages → « Afficher la bulle ». Toucher = Record On/Off, appui long = ouvrir le Doc, glisser = déplacer. Android bloque souvent l'affichage par-dessus les autres apps pour une app installée hors Play Store : Paramètres → Applications → AAF Voice Notes → menu ⋮ → « Autoriser les paramètres restreints », puis autoriser l'affichage par-dessus.
+
 - **Rien n'est perdu hors ligne** : les segments attendent sur le téléphone et partent dès que le réseau revient, dans l'ordre.
 - Copie locale du texte : `transcripts/` dans le stockage privé de l'app.
 
@@ -39,7 +41,7 @@ https://github.com/Yvelo/aaf-voice-notes/releases/latest/download/aaf-voice-note
 
 1. Ouvrir le lien de téléchargement ci-dessus sur le téléphone, puis le fichier `aaf-voice-notes.apk`.
 2. Android demande d'autoriser l'installation depuis le navigateur / Drive (« sources inconnues ») : accepter.
-3. Ouvrir **AAF Voice Notes** et suivre l'écran : autoriser le micro et les notifications, l'affichage par-dessus les autres apps, la batterie sans restriction ; choisir le compte Google ; coller la clé OpenRouter ; **Tester** ; **Afficher la bulle**.
+3. Ouvrir **AAF Voice Notes** → Réglages : autoriser le micro et les notifications, la batterie sans restriction ; choisir le compte Google ; coller la clé OpenRouter ; **Tester**. Puis **REC**.
 
 Mise à jour : retélécharger l'APK depuis le même lien et l'installer par-dessus (réglages conservés).
 

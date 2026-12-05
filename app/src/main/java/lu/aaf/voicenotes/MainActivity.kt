@@ -19,7 +19,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.gms.auth.GoogleAuthUtil
 import com.google.android.gms.auth.UserRecoverableAuthException
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -52,7 +54,14 @@ class MainActivity : AppCompatActivity() {
         prefs = Prefs(this)
         loadFields()
 
+        btn(R.id.btnRecord).setOnClickListener { toggleRecording() }
+        btn(R.id.btnOpenDoc).setOnClickListener { openDoc() }
+        btn(R.id.btnSettings).setOnClickListener { setSettingsVisible(!settingsVisible()) }
         btn(R.id.btnBubble).setOnClickListener { toggleBubble() }
+        setSettingsVisible(!prefs.isConfigured())
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { RecState.flow.collect { render(it) } }
+        }
         btn(R.id.btnAccount).setOnClickListener { pickAccount() }
         btn(R.id.btnTest).setOnClickListener { saveFields(); testSetup() }
         btn(R.id.btnSave).setOnClickListener { saveFields(); toast("Réglages enregistrés") }
@@ -75,18 +84,18 @@ class MainActivity : AppCompatActivity() {
         val overlay = Settings.canDrawOverlays(this)
         val battery = (getSystemService(POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(packageName)
         btn(R.id.btnPermMic).text = if (mic) "✓ Micro et notifications autorisés" else "Autoriser le micro et les notifications"
-        btn(R.id.btnPermOverlay).text = if (overlay) "✓ Affichage par-dessus les autres apps" else "Autoriser l'affichage par-dessus les autres apps"
+        btn(R.id.btnPermOverlay).text = if (overlay) "✓ Affichage par-dessus les autres apps (bulle)" else "Bulle : autoriser l'affichage par-dessus (optionnel)"
         btn(R.id.btnPermBattery).text = if (battery) "✓ Pas de restriction de batterie" else "Ne pas restreindre en arrière-plan (recommandé)"
         findViewById<TextView>(R.id.txtAccount).text = prefs.accountEmail.ifEmpty { "Aucun compte choisi" }
         btn(R.id.btnAccount).text = if (prefs.accountEmail.isEmpty()) "Choisir le compte" else "Changer de compte"
-        btn(R.id.btnBubble).text = if (BubbleService.running) "Fermer la bulle" else "Afficher la bulle"
+        btn(R.id.btnBubble).text = if (RecState.flow.value.bubbleShown) "Masquer la bulle" else "Afficher la bulle"
         val missing = buildList {
-            if (!mic) add("micro"); if (!overlay) add("affichage par-dessus")
+            if (!mic) add("micro")
             if (prefs.accountEmail.isEmpty()) add("compte Google"); if (prefs.openRouterKey.isEmpty()) add("clé OpenRouter")
         }
         findViewById<TextView>(R.id.txtStatus).text =
-            if (missing.isEmpty()) "Prêt. Touchez la bulle pour Record On / Off, appui long pour ouvrir le Doc."
-            else "À compléter : " + missing.joinToString(", ")
+            if (missing.isEmpty()) "Écran partagé conseillé : cette app en haut, le Google Doc en bas."
+            else "À compléter dans les réglages : " + missing.joinToString(", ")
     }
 
     private fun loadFields() {
@@ -125,21 +134,64 @@ class MainActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- actions
 
+    private fun render(st: RecState.State) {
+        val rec = btn(R.id.btnRecord)
+        rec.text = if (st.recording) "STOP" else "REC"
+        rec.backgroundTintList = android.content.res.ColorStateList.valueOf(
+            if (st.recording) 0xFFD32F2F.toInt() else ContextCompat.getColor(this, R.color.aaf_dark_blue))
+        val secs = if (st.recording) (System.currentTimeMillis() - st.startedAt) / 1000 else 0
+        findViewById<TextView>(R.id.txtRecState).text =
+            if (st.recording) "● Record On  %d:%02d".format(secs / 60, secs % 60) else "Record Off"
+        findViewById<android.widget.ProgressBar>(R.id.barLevel).progress = (st.level * 100).toInt()
+        val status = findViewById<TextView>(R.id.txtStatus)
+        when {
+            st.error != null -> status.text = "⚠ " + st.error
+            st.pending > 0 -> status.text = "${st.pending} segment(s) en cours de transcription"
+            st.recording && st.docUrl == null -> status.text = "Création du Google Doc…"
+            st.recording -> status.text = "Transcription vers le Google Doc toutes les ${prefs.segmentSeconds} s environ"
+            else -> refresh()
+        }
+        if (st.lastLines.isNotEmpty()) findViewById<TextView>(R.id.txtLast).text = st.lastLines.joinToString("\n")
+        btn(R.id.btnBubble).text = if (st.bubbleShown) "Masquer la bulle" else "Afficher la bulle"
+    }
+
+    private fun toggleRecording() {
+        saveFields()
+        if (!has(Manifest.permission.RECORD_AUDIO)) { requestMic(); return }
+        if (!prefs.isConfigured()) { setSettingsVisible(true); toast("Choisis le compte Google et saisis la clé OpenRouter"); return }
+        val st = RecState.flow.value
+        if (st.recording) BubbleService.send(this, BubbleService.ACTION_STOP)
+        else BubbleService.start(this, BubbleService.ACTION_START) // starts the service if needed
+    }
+
+    private fun openDoc() {
+        val url = RecState.flow.value.docUrl ?: prefs.lastDocUrl.ifEmpty { null }
+            ?: run { toast("Aucun Google Doc pour l'instant"); return }
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT))
+    }
+
+    private fun settingsVisible() = findViewById<android.view.View>(R.id.settingsGroup).visibility == android.view.View.VISIBLE
+
+    private fun setSettingsVisible(v: Boolean) {
+        findViewById<android.view.View>(R.id.settingsGroup).visibility = if (v) android.view.View.VISIBLE else android.view.View.GONE
+        btn(R.id.btnSettings).text = if (v) "Réglages ▴" else "Réglages ▾"
+    }
+
     private fun toggleBubble() {
         saveFields()
-        if (BubbleService.running) {
-            BubbleService.send(this, BubbleService.ACTION_CLOSE)
-            window.decorView.postDelayed({ refresh() }, 300)
-            return
-        }
+        if (RecState.flow.value.bubbleShown) { BubbleService.send(this, BubbleService.ACTION_HIDE_BUBBLE); return }
         if (!has(Manifest.permission.RECORD_AUDIO)) { requestMic(); return }
         if (!Settings.canDrawOverlays(this)) {
-            toast("Autorise d'abord l'affichage par-dessus les autres apps")
+            showError("Affichage par-dessus les autres apps",
+                "Android bloque souvent ce réglage pour les apps installées hors Play Store.\n\n" +
+                "Pour le débloquer : Paramètres → Applications → AAF Voice Notes → menu ⋮ en haut à droite → " +
+                "« Autoriser les paramètres restreints », puis revenez ici.\n\n" +
+                "Sinon, utilisez l'écran partagé : l'app fonctionne très bien sans bulle.")
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             return
         }
-        BubbleService.start(this)
-        window.decorView.postDelayed({ refresh(); moveTaskToBack(true) }, 300)
+        BubbleService.start(this, BubbleService.ACTION_SHOW_BUBBLE)
     }
 
     private fun requestMic() {

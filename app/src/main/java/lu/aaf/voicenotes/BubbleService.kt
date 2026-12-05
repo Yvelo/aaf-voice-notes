@@ -68,14 +68,19 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         }
         pipeline = TranscriptionPipeline(this, scope, this)
         pipeline.start() // also resumes segments left over from a previous run
-        showBubble()
+        if (prefs.showBubble) showBubble()
         running = true
+        RecState.set { it.copy(serviceRunning = true, bubbleShown = bubble != null) }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!::pipeline.isInitialized) return START_NOT_STICKY
         when (intent?.action) {
             ACTION_TOGGLE -> toggle()
+            ACTION_START -> if (recorder?.isRunning != true) startRecording()
+            ACTION_STOP -> stopRecording()
+            ACTION_SHOW_BUBBLE -> { prefs.showBubble = true; showBubble(); RecState.set { it.copy(bubbleShown = bubble != null) } }
+            ACTION_HIDE_BUBBLE -> { prefs.showBubble = false; hideBubble() }
             ACTION_OPEN_DOC -> openDoc()
             ACTION_CLOSE -> { stopRecording(); stopSelf() }
             ACTION_KICK -> pipeline.kick()
@@ -86,8 +91,8 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
     override fun onDestroy() {
         running = false
         stopRecording()
-        bubble?.let { runCatching { wm.removeView(it) } }
-        bubble = null
+        hideBubble()
+        RecState.set { it.copy(serviceRunning = false, recording = false, level = 0f) }
         // Let the pipeline finish what is in flight; anything left stays on disk for next time.
         scope.cancel()
         super.onDestroy()
@@ -111,11 +116,12 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
             targetSeconds = prefs.segmentSeconds,
             smartCut = prefs.smartCut,
             onSegment = { pipeline.kick() },
-            onLevel = { lvl -> bubble?.post { bubble?.level = lvl } },
+            onLevel = { lvl -> bubble?.post { bubble?.level = lvl }; RecState.set { it.copy(level = lvl) } },
         ).also { it.start() }
         pipeline.kick() // creates the Doc right away
         acquireWakeLock()
         bubble?.recording = true
+        RecState.set { it.copy(recording = true, startedAt = System.currentTimeMillis(), docUrl = null, lastLines = emptyList(), error = null) }
         updateNotification()
     }
 
@@ -127,6 +133,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         pipeline.kick()
         releaseWakeLock()
         bubble?.post { bubble?.recording = false; bubble?.level = 0f }
+        RecState.set { it.copy(recording = false, level = 0f) }
         updateNotification()
     }
 
@@ -144,10 +151,14 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         this.pending = pending
         this.status = error
         bubble?.post { bubble?.pending = pending; bubble?.error = error != null }
+        RecState.set { it.copy(pending = pending, error = error) }
         updateNotification()
     }
 
+    override fun onText(line: String) = RecState.addLine(line)
+
     override fun onDocReady(sessionDir: File, url: String) {
+        if (sessionDir == session) RecState.set { it.copy(docUrl = url) }
         if (autoOpenFor == sessionDir) {
             autoOpenFor = null
             openUrl(url)
@@ -161,7 +172,9 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
     }
 
     private fun openUrl(url: String) {
-        val i = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // LAUNCH_ADJACENT: in split screen, the Doc opens in the other half of the screen.
+        val i = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
         runCatching { startActivity(i) }.onFailure { toast("Impossible d'ouvrir le Doc") }
     }
 
@@ -221,6 +234,12 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         v.pending = pipeline.pendingCount()
     }
 
+    private fun hideBubble() {
+        bubble?.let { runCatching { wm.removeView(it) } }
+        bubble = null
+        RecState.set { it.copy(bubbleShown = false) }
+    }
+
     // ---------------------------------------------------------------- notification
 
     private fun createChannel() {
@@ -238,8 +257,8 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         val title = if (rec) "● Enregistrement en cours" else "Notes vocales prêtes"
         val text = status ?: when {
             pending > 0 -> "$pending segment(s) en attente de transcription"
-            rec -> "Touchez la bulle pour arrêter · appui long : ouvrir le Doc"
-            else -> "Touchez la bulle pour enregistrer"
+            rec -> "Record Off depuis l'app, la notification ou la bulle"
+            else -> "Record On depuis l'app, la notification ou la bulle"
         }
         val content = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, CHANNEL)
@@ -264,11 +283,17 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         const val ACTION_OPEN_DOC = "lu.aaf.voicenotes.OPEN_DOC"
         const val ACTION_CLOSE = "lu.aaf.voicenotes.CLOSE"
         const val ACTION_KICK = "lu.aaf.voicenotes.KICK"
+        const val ACTION_START = "lu.aaf.voicenotes.START"
+        const val ACTION_STOP = "lu.aaf.voicenotes.STOP"
+        const val ACTION_SHOW_BUBBLE = "lu.aaf.voicenotes.SHOW_BUBBLE"
+        const val ACTION_HIDE_BUBBLE = "lu.aaf.voicenotes.HIDE_BUBBLE"
         private const val CHANNEL = "recording"
         private const val NOTIF_ID = 42
         @Volatile var running = false
 
-        fun start(ctx: Context) = ContextCompat.startForegroundService(ctx, Intent(ctx, BubbleService::class.java))
+        /** Starts the service (from the visible app, as Android requires for the mic) and runs [action]. */
+        fun start(ctx: Context, action: String? = null) =
+            ContextCompat.startForegroundService(ctx, Intent(ctx, BubbleService::class.java).setAction(action))
         fun send(ctx: Context, action: String) {
             if (running) ctx.startService(Intent(ctx, BubbleService::class.java).setAction(action))
         }

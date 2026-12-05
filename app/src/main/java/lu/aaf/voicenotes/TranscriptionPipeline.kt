@@ -29,6 +29,7 @@ class TranscriptionPipeline(
     interface Listener {
         fun onStatus(pending: Int, error: String?)
         fun onDocReady(sessionDir: File, url: String)
+        fun onText(line: String) {}
     }
 
     val root = File(context.filesDir, "sessions").apply { mkdirs() }
@@ -132,6 +133,7 @@ class TranscriptionPipeline(
                     val ts = SimpleDateFormat("HH:mm:ss", Locale.FRANCE).format(Date(startMs))
                     docs.appendParagraph(docId, ts, text)
                     File(dir, "transcript.txt").appendText("$ts  $text\n")
+                    listener.onText("$ts  $text")
                     previous = text
                     meta.put("lastText", text); writeMeta(dir, meta)
                 }
