@@ -25,7 +25,7 @@ Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcri
 
 - Chaque segment est ajouté en fin de document sous la forme **`HH:mm:ss`** texte. Si vous écrivez dans le dernier paragraphe, la transcription suivante démarre un nouveau paragraphe (rien n'est fusionné avec votre texte).
 
-**Bulle flottante (optionnelle)** : « Afficher la bulle » ; l'app passe alors en arrière-plan et la bulle reste par-dessus les autres apps. Toucher = Record On/Off, appui long = ouvrir le Doc, glisser = déplacer. Android bloque souvent l'affichage par-dessus les autres apps pour une app installée hors Play Store : Paramètres → Applications → Voice Notes → menu ⋮ → « Autoriser les paramètres restreints », puis autoriser l'affichage par-dessus.
+**Bulle flottante (optionnelle)** : « Afficher la bulle » ; l'app passe alors en arrière-plan et la bulle apparaît au milieu du bord droit de l'écran, par-dessus les autres apps. Toucher = Record On/Off, appui long = ouvrir le Doc, glisser = déplacer. Android bloque souvent l'affichage par-dessus les autres apps pour une app installée hors Play Store : Paramètres → Applications → Voice Notes → menu ⋮ → « Autoriser les paramètres restreints », puis autoriser l'affichage par-dessus.
 
 - **Rien n'est perdu hors ligne** : les segments attendent sur le téléphone et partent dès que le réseau revient, dans l'ordre.
 - Copie locale du texte : `transcripts/` dans le stockage privé de l'app.

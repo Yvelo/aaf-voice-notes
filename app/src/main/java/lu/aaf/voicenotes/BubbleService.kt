@@ -209,7 +209,9 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = prefs.bubbleX; y = prefs.bubbleY
+            // Each time the bubble is shown: right edge, vertically centred (it can still be dragged).
+            val (sw, sh) = screenSize()
+            x = sw - size; y = (sh - size) / 2
         }
         val v = BubbleView(this)
         val slop = ViewConfiguration.get(this).scaledTouchSlop
@@ -231,8 +233,7 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
                 }
                 MotionEvent.ACTION_UP -> {
                     v.removeCallbacks(longRunnable)
-                    if (moved) { prefs.bubbleX = lp.x; prefs.bubbleY = lp.y }
-                    else if (!longFired) { v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); toggle() }
+                    if (!moved && !longFired) { v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); toggle() }
                 }
                 MotionEvent.ACTION_CANCEL -> v.removeCallbacks(longRunnable)
             }
@@ -247,6 +248,11 @@ class BubbleService : Service(), TranscriptionPipeline.Listener {
         v.recording = rec
         v.keepScreenOn = rec && prefs.keepScreenOn
     }
+
+    /** Full screen size in pixels (status and navigation bars included, as overlays can cover them). */
+    private fun screenSize(): Pair<Int, Int> =
+        if (Build.VERSION.SDK_INT >= 30) wm.currentWindowMetrics.bounds.let { it.width() to it.height() }
+        else resources.displayMetrics.let { it.widthPixels to it.heightPixels }
 
     private fun hideBubble() {
         bubble?.let { runCatching { wm.removeView(it) } }
