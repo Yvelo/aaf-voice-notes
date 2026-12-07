@@ -252,6 +252,10 @@ class MainActivity : AppCompatActivity() {
             return
         }
         BubbleService.start(this, BubbleService.ACTION_SHOW_BUBBLE)
+        // Once the bubble is up, send the app to the background (it keeps running, like a Home press)
+        // so the bubble floats over whatever app was open before. Short delay: Android requires the
+        // microphone service to be started while this screen is still visible.
+        window.decorView.postDelayed({ moveTaskToBack(true) }, 400)
     }
 
     private fun requestMic() {
