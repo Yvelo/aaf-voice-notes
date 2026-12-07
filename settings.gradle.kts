@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AAF Voice Notes"
+rootProject.name = "Voice Notes"
 include(":app")

@@ -59,7 +59,7 @@ class OpenRouterClient(private val apiKey: String) {
         val req = Request.Builder().url(url)
             .header("Authorization", "Bearer $apiKey")
             .header("HTTP-Referer", "https://aaf.lu")
-            .header("X-Title", "AAF Voice Notes")
+            .header("X-Title", "Voice Notes")
             .post(body.toString().toRequestBody(json))
             .build()
         http.newCall(req).execute().use { r ->

@@ -1,6 +1,6 @@
-# AAF Voice Notes
+# Voice Notes
 
-<p align="center"><img src="docs/screenshot.png" alt="Écran principal d'AAF Voice Notes" width="300"></p>
+<p align="center"><img src="docs/screenshot.png" alt="Écran principal de Voice Notes" width="300"></p>
 
 Application Android : un bouton **Record On / Off** (dans l'app en écran partagé, dans la notification ou dans une bulle flottante optionnelle) enregistre le micro, découpe l'audio en segments (30 s par défaut, réglable), les fait transcrire via **OpenRouter** et ajoute le texte au fil de l'eau dans un **Google Doc** créé pour chaque session dans le Drive de l'utilisateur. On peut compléter le Doc en parallèle depuis le téléphone.
 
@@ -11,9 +11,9 @@ https://github.com/Yvelo/aaf-voice-notes/releases/latest/download/aaf-voice-note
 
 ## Utilisation
 
-**Mode recommandé : écran partagé.** AAF Voice Notes en haut, le Google Doc en bas.
+**Mode recommandé : écran partagé.** Voice Notes en haut, le Google Doc en bas.
 
-1. Ouvrir AAF Voice Notes, puis passer en écran partagé (bouton des apps récentes → icône de l'app → « Écran partagé ») et choisir Google Docs pour l'autre moitié.
+1. Ouvrir Voice Notes, puis passer en écran partagé (bouton des apps récentes → icône de l'app → « Écran partagé ») et choisir Google Docs pour l'autre moitié.
 2. Toucher **REC** : une nouvelle session démarre et un nouveau Google Doc est créé ; il s'ouvre automatiquement dans l'autre moitié de l'écran (« Ouvrir le Doc » le rouvre à tout moment).
 3. Prendre ses notes dans le Doc pendant que la transcription s'ajoute en fin de document. **STOP** termine la session.
 
@@ -25,7 +25,7 @@ Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcri
 
 - Chaque segment est ajouté en fin de document sous la forme **`HH:mm:ss`** texte. Si vous écrivez dans le dernier paragraphe, la transcription suivante démarre un nouveau paragraphe (rien n'est fusionné avec votre texte).
 
-**Bulle flottante (optionnelle)** : Réglages → « Afficher la bulle ». Toucher = Record On/Off, appui long = ouvrir le Doc, glisser = déplacer. Android bloque souvent l'affichage par-dessus les autres apps pour une app installée hors Play Store : Paramètres → Applications → AAF Voice Notes → menu ⋮ → « Autoriser les paramètres restreints », puis autoriser l'affichage par-dessus.
+**Bulle flottante (optionnelle)** : Réglages → « Afficher la bulle ». Toucher = Record On/Off, appui long = ouvrir le Doc, glisser = déplacer. Android bloque souvent l'affichage par-dessus les autres apps pour une app installée hors Play Store : Paramètres → Applications → Voice Notes → menu ⋮ → « Autoriser les paramètres restreints », puis autoriser l'affichage par-dessus.
 
 - **Rien n'est perdu hors ligne** : les segments attendent sur le téléphone et partent dès que le réseau revient, dans l'ordre.
 - Copie locale du texte : `transcripts/` dans le stockage privé de l'app.
@@ -47,7 +47,7 @@ Le panneau du haut affiche la durée, le niveau du micro, l'état de la transcri
 
 1. Ouvrir le lien de téléchargement ci-dessus sur le téléphone, puis le fichier `aaf-voice-notes.apk`.
 2. Android demande d'autoriser l'installation depuis le navigateur / Drive (« sources inconnues ») : accepter.
-3. Ouvrir **AAF Voice Notes** → Réglages : autoriser le micro et les notifications, la batterie sans restriction ; choisir le compte Google ; coller la clé OpenRouter ; **Tester**. Puis **REC**.
+3. Ouvrir **Voice Notes** → Réglages : autoriser le micro et les notifications, la batterie sans restriction ; choisir le compte Google ; coller la clé OpenRouter ; **Tester**. Puis **REC**.
 
 Mise à jour : retélécharger l'APK depuis le même lien et l'installer par-dessus (réglages conservés).
 
@@ -63,7 +63,7 @@ Dans la console Google Cloud, avec un compte aaf.lu :
 
 1. Créer un projet (ex. `aaf-voice-notes`).
 2. **API et services → Bibliothèque** : activer **Google Drive API** et **Google Docs API**.
-3. **Écran de consentement OAuth** : type **Interne** (seuls les comptes aaf.lu ; aucune validation Google nécessaire). Nom de l'app : AAF Voice Notes. Champ d'application : `https://www.googleapis.com/auth/drive`.
+3. **Écran de consentement OAuth** : type **Interne** (seuls les comptes aaf.lu ; aucune validation Google nécessaire). Nom de l'app : Voice Notes. Champ d'application : `https://www.googleapis.com/auth/drive`.
 4. **Identifiants → Créer → ID client OAuth → Android** :
    - Nom du package : `lu.aaf.voicenotes`
    - Empreinte SHA-1 : `90:AF:98:07:72:95:8B:9A:A1:15:3A:B6:C4:23:10:9D:32:66:01:32`

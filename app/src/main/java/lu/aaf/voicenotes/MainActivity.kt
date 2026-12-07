@@ -245,7 +245,7 @@ class MainActivity : AppCompatActivity() {
         if (!Settings.canDrawOverlays(this)) {
             showError("Affichage par-dessus les autres apps",
                 "Android bloque souvent ce réglage pour les apps installées hors Play Store.\n\n" +
-                "Pour le débloquer : Paramètres → Applications → AAF Voice Notes → menu ⋮ en haut à droite → " +
+                "Pour le débloquer : Paramètres → Applications → Voice Notes → menu ⋮ en haut à droite → " +
                 "« Autoriser les paramètres restreints », puis revenez ici.\n\n" +
                 "Sinon, utilisez l'écran partagé : l'app fonctionne très bien sans bulle.")
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
